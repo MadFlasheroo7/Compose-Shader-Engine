@@ -7,7 +7,7 @@
         android:label="@string/app_name"
         android:supportsRtl="true">
         <activity
-            android:name="pro.jayeshseth.shaderengine.sample.MainActivity"
+            android:name="pro.jayeshseth.shaderengine.MainActivity"
             android:exported="true"
             android:theme="@style/Theme.ShaderEngine">
             <intent-filter>

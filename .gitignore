@@ -3,16 +3,26 @@
 Thumbs.db
 *.log
 *.orig
+.env
+.env.*
 
-# Secrets & Local Configuration
+# Secrets & Local Signing Keys
 local.properties
 *.keystore
 *.jks
+*.gpg
+*.asc
+*.pem
+*.p12
+*.cer
+*.mobileprovision
 
 # Gradle & Build Artifacts
 .gradle/
 build/
 **/build/
+build-logic/.kotlin/
+build-logic/build/
 *.hprof
 
 # Kotlin Multiplatform
@@ -20,6 +30,7 @@ build/
 **/.kotlin/
 .konan/
 kotlin-js-store/
+**/kotlin-js-store/
 
 # Android
 captures/
@@ -28,20 +39,38 @@ captures/
 *.apk
 *.aab
 
+# Desktop Packaging
+*.deb
+*.rpm
+*.msi
+*.dmg
+
 # iOS & Xcode
 **/xcuserdata/
 **/DerivedData/
+**/*.xcodeproj/project.xcworkspace/xcuserdata/
 *.xcuserstate
 *.xcscmblueprint
+*.pbxuser
+*.mode1v3
+*.mode2v3
+*.perspectivev3
+*.moved-aside
 *.hmap
 *.ipa
 *.dSYM/
 *.dSYM.zip
 .build/
 .swiftpm/
+.xcode.env.local
 Pods/
+Carthage/Build/
+fastlane/report.xml
+fastlane/Preview.html
+fastlane/screenshots
+fastlane/test_output
 
-# IDEs (Android Studio / IntelliJ / Fleet)
+# IDEs (Android Studio / IntelliJ / Fleet / Xcode)
 *.iml
 .idea/
 .fleet/

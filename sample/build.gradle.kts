@@ -8,7 +8,7 @@ kotlin {
     @Suppress("OPT_IN_USAGE")
     targets.configureEach {
         if (this is com.android.build.api.dsl.KotlinMultiplatformAndroidLibraryTarget) {
-            namespace = "pro.jayeshseth.shaderengine.sample.shared"
+            namespace = "pro.jayeshseth.shaderengine.shared"
         }
     }
     
@@ -49,11 +49,12 @@ kotlin {
 compose {
     desktop {
         application {
-            mainClass = "pro.jayeshseth.shaderengine.sample.MainKt"
+            mainClass = "pro.jayeshseth.shaderengine.MainKt"
 
             nativeDistributions {
-                targetFormats(TargetFormat.Dmg, TargetFormat.Msi, TargetFormat.Deb)
-                packageName = "compose-shader-engine-sample"
+                targetFormats(TargetFormat.Dmg, TargetFormat.Msi, TargetFormat.Deb, TargetFormat.Rpm)
+                modules("jdk.unsupported")
+                packageName = "compose-shader-engine"
                 packageVersion = "1.0.0"
                 linux {
                     iconFile.set(project.file("src/desktopMain/resources/icons/icon.png"))

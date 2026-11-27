@@ -25,9 +25,9 @@ Before writing a shader, follow these rules so `ShaderPreprocessor` can run your
 
 ## 2. Adding a Canvas (Generative) Shader
 
-1. **Create the preset object** in `sample/src/commonMain/kotlin/pro/jayeshseth/shaderengine/sample/presets/<YourShader>Preset.kt`:
+1. **Create the preset object** in `sample/src/commonMain/kotlin/pro/jayeshseth/shaderengine/presets/<YourShader>Preset.kt`:
    ```kotlin
-   package pro.jayeshseth.shaderengine.sample.presets
+   package pro.jayeshseth.shaderengine.presets
 
    object MyCanvasPreset {
        const val SHADER = """
@@ -47,7 +47,7 @@ Before writing a shader, follow these rules so `ShaderPreprocessor` can run your
    }
    ```
 
-2. **Register it in `CanvasPresetItem`** inside `sample/src/commonMain/kotlin/pro/jayeshseth/shaderengine/sample/CanvasSampleScreen.kt` with its own `ShaderParamSpec` list:
+2. **Register it in `CanvasPresetItem`** inside `sample/src/commonMain/kotlin/pro/jayeshseth/shaderengine/CanvasSampleScreen.kt` with its own `ShaderParamSpec` list:
    ```kotlin
    MY_CANVAS(
        title = "My Canvas",
@@ -104,7 +104,7 @@ Content shaders wrap live, interactive Compose UI using `Modifier.shaderRenderEf
    ```
    > **Note:** `ShaderRenderEffect` automatically binds `content`, `resolution` (`uResolution`), `time` (`uTime`), `pointer` (`uTouch`), `velocity` (`uVelocity`), and `pointerStrength` (`uStrength`).
 
-2. **Register it in `LensPresetItem`** inside `sample/src/commonMain/kotlin/pro/jayeshseth/shaderengine/sample/ContentSampleScreen.kt`:
+2. **Register it in `LensPresetItem`** inside `sample/src/commonMain/kotlin/pro/jayeshseth/shaderengine/ContentSampleScreen.kt`:
    ```kotlin
    MY_LENS(
        title = "My Lens",
