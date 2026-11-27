@@ -270,9 +270,9 @@ fun AboutScreen(
                             ) {
                                 Text(
                                     text = when {
-                                        isEasterEggUnlocked -> "v1.0.0-alpha01 • Overdrive Unlocked"
-                                        secretTapCount in 3..6 -> "v1.0.0-alpha01 • $remaining more..."
-                                        else -> "v1.0.0-alpha01 • Apache 2.0"
+                                        isEasterEggUnlocked -> "v1.0.0-alpha02 • Overdrive Unlocked"
+                                        secretTapCount in 3..6 -> "v1.0.0-alpha02 • $remaining more..."
+                                        else -> "v1.0.0-alpha02 • Apache 2.0"
                                     },
                                     style = MaterialTheme.typography.labelSmall,
                                     color = Color.White.copy(alpha = 0.92f),

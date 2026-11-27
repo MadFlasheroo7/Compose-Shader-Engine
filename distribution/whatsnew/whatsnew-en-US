@@ -1,5 +1,5 @@
-Initial alpha release (1.0.0-alpha01):
+Alpha 2 release (1.0.0-alpha02):
 - Dual-tier AGSL, SkSL & Pure Canvas shader transitions with interactive drag scrubbing
 - Real-time generative Canvas shader backgrounds (Quantum Core 3D, Cosmic Nebula, Interstellar)
 - Optical Lens post-processing shaders over live Compose UI (Liquid Glass, Underwater Caustics, Ferrofluid & more)
-- Live hardware telemetry & frame budget monitoring
+- Updated About & Community links and multi-platform release polish
