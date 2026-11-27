@@ -57,7 +57,7 @@ jobs:
         run: |
           if [ -n "$KEYSTORE_BASE64" ]; then
             echo "$KEYSTORE_BASE64" | base64 -d > keystore.jks
-            echo "STORE_FILE=keystore.jks" >> "$GITHUB_ENV"
+            echo "STORE_FILE=$GITHUB_WORKSPACE/keystore.jks" >> "$GITHUB_ENV"
           else
             echo "KEYSTORE_BASE64 secret not set; release APK/AAB will use debug signing fallback."
           fi
@@ -270,7 +270,10 @@ jobs:
           ORG_GRADLE_PROJECT_signingInMemoryKey: ${{ secrets.SIGNING_KEY }}
           ORG_GRADLE_PROJECT_signingInMemoryKeyPassword: ${{ secrets.SIGNING_PASSWORD }}
         run: |
-          if [ -n "$ORG_GRADLE_PROJECT_mavenCentralUsername" ] && [ -n "$ORG_GRADLE_PROJECT_signingInMemoryKey" ]; then
+          VERSION="${{ needs.resolve-version.outputs.version-name }}"
+          if curl -fsI "https://repo1.maven.org/maven2/pro/jayeshseth/shaderengine/compose-shader-engine/${VERSION}/compose-shader-engine-${VERSION}.pom" >/dev/null 2>&1; then
+            echo "Skipping Maven Central publish: $VERSION is already published."
+          elif [ -n "$ORG_GRADLE_PROJECT_mavenCentralUsername" ] && [ -n "$ORG_GRADLE_PROJECT_signingInMemoryKey" ]; then
             ./gradlew :compose-shader-engine:publishAndReleaseToMavenCentral -PRELEASE_SIGNING_ENABLED=true --no-configuration-cache
           else
             echo "Skipping Maven Central publish: MAVEN_CENTRAL_USERNAME or SIGNING_KEY secret is not configured."

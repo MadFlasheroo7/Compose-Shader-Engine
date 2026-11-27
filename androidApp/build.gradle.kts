@@ -1,3 +1,4 @@
+import java.io.File
 import java.util.Properties
 
 plugins {
@@ -22,8 +23,8 @@ android {
         val storeFilePath = signingValue("RELEASE_STORE_FILE", "STORE_FILE")
         if (storeFilePath != null) {
             create("release") {
-                val resolved = file(storeFilePath)
-                storeFile = if (resolved.isAbsolute) resolved else rootProject.file(storeFilePath)
+                val rawStoreFile = File(storeFilePath)
+                storeFile = if (rawStoreFile.isAbsolute) rawStoreFile else rootProject.file(storeFilePath)
                 storePassword = signingValue("RELEASE_STORE_PASSWORD", "STORE_PASSWORD")
                 keyAlias = signingValue("RELEASE_KEY_ALIAS", "KEY_ALIAS")
                 keyPassword = signingValue("RELEASE_KEY_PASSWORD", "KEY_PASSWORD")
