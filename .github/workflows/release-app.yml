@@ -1,0 +1,66 @@
+name: Release App
+
+on:
+  push:
+    tags:
+      - 'app'
+  workflow_dispatch:
+    inputs:
+      play_track:
+        description: 'Google Play track'
+        type: choice
+        default: 'production'
+        options:
+          - production
+          - internal
+          - alpha
+          - beta
+          - skip
+      play_status:
+        description: 'Google Play release status'
+        type: choice
+        default: 'completed'
+        options:
+          - completed
+          - draft
+
+permissions:
+  contents: write
+
+jobs:
+  resolve-version:
+    runs-on: ubuntu-latest
+    outputs:
+      version-name: ${{ steps.version.outputs.version-name }}
+      tag: ${{ steps.version.outputs.tag }}
+      release-name: ${{ steps.version.outputs.release-name }}
+      artifact-prefix: ${{ steps.version.outputs.artifact-prefix }}
+      play-track: ${{ steps.version.outputs.play-track }}
+      play-status: ${{ steps.version.outputs.play-status }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract app version info
+        id: version
+        run: |
+          VERSION=$(grep '^version-name\s*=' gradle/libs.versions.toml | sed 's/.*"\(.*\)".*/\1/')
+          PLAY_TRACK="${{ inputs.play_track || 'production' }}"
+          PLAY_STATUS="${{ inputs.play_status || 'completed' }}"
+          echo "version-name=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "tag=app" >> "$GITHUB_OUTPUT"
+          echo "release-name=Compose Shader Engine $VERSION" >> "$GITHUB_OUTPUT"
+          echo "artifact-prefix=compose-shader-engine-$VERSION" >> "$GITHUB_OUTPUT"
+          echo "play-track=$PLAY_TRACK" >> "$GITHUB_OUTPUT"
+          echo "play-status=$PLAY_STATUS" >> "$GITHUB_OUTPUT"
+
+  release-app:
+    needs: resolve-version
+    uses: ./.github/workflows/_release-pipeline.yml
+    with:
+      version_name: ${{ needs.resolve-version.outputs.version-name }}
+      tag: ${{ needs.resolve-version.outputs.tag }}
+      release_name: ${{ needs.resolve-version.outputs.release-name }}
+      artifact_prefix: ${{ needs.resolve-version.outputs.artifact-prefix }}
+      play_track: ${{ needs.resolve-version.outputs.play-track }}
+      play_status: ${{ needs.resolve-version.outputs.play-status }}
+      publish_library: false
+    secrets: inherit

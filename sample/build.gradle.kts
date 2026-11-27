@@ -55,7 +55,7 @@ compose {
                 targetFormats(TargetFormat.Dmg, TargetFormat.Msi, TargetFormat.Deb, TargetFormat.Rpm)
                 modules("jdk.unsupported")
                 packageName = "compose-shader-engine"
-                packageVersion = "1.0.0"
+                packageVersion = libs.versions.version.name.get().substringBefore("-")
                 linux {
                     iconFile.set(project.file("src/desktopMain/resources/icons/icon.png"))
                 }
