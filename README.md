@@ -67,6 +67,29 @@ fun ShaderDemoScreen() {
 
 ---
 
+## Screenshots
+
+<p align="center">
+  <img src="distribution/assets/feature-graphic.png" alt="Compose Shader Engine Feature Graphic" width="720" />
+</p>
+
+### Phone
+| Home | Transitions (Water Droplets) | Canvas (Quantum Core 3D) | Content (Liquid Glass) | About |
+| :---: | :---: | :---: | :---: | :---: |
+| <img src="distribution/screenshots/phone/01_home.png" width="160" /> | <img src="distribution/screenshots/phone/02_transitions.png" width="160" /> | <img src="distribution/screenshots/phone/03_canvas.png" width="160" /> | <img src="distribution/screenshots/phone/04_content.png" width="160" /> | <img src="distribution/screenshots/phone/05_about.png" width="160" /> |
+
+### Tablet
+| Home | Transitions (Water Droplets) | Canvas (Quantum Core 3D) | Content (Liquid Glass) | About |
+| :---: | :---: | :---: | :---: | :---: |
+| <img src="distribution/screenshots/tablet/01_home.png" width="220" /> | <img src="distribution/screenshots/tablet/02_transitions.png" width="220" /> | <img src="distribution/screenshots/tablet/03_canvas.png" width="220" /> | <img src="distribution/screenshots/tablet/04_content.png" width="220" /> | <img src="distribution/screenshots/tablet/05_about.png" width="220" /> |
+
+### Desktop
+| Home | Transitions (Water Droplets) | Canvas (Quantum Core 3D) | Content (Liquid Glass) | About |
+| :---: | :---: | :---: | :---: | :---: |
+| <img src="distribution/screenshots/desktop/01_home.png" width="220" /> | <img src="distribution/screenshots/desktop/02_transitions.png" width="220" /> | <img src="distribution/screenshots/desktop/03_canvas.png" width="220" /> | <img src="distribution/screenshots/desktop/04_content.png" width="220" /> | <img src="distribution/screenshots/desktop/05_about.png" width="220" /> |
+
+---
+
 ## Supported Platforms
 
 | Platform | Graphics Engine | Tier Support |

@@ -11,6 +11,10 @@
 ---
 
 ### 🚀 Milestone 2: Dual-Tier Core Implementation (`1.0.0-alpha02`)
+- [ ] **Play Store & Release Hardening**:
+  - Enable R8 shrinking/obfuscation (`isMinifyEnabled = true`, `isShrinkResources = true`) so `mapping.txt` deobfuscation symbols are bundled automatically in `.aab`.
+  - Include native debug symbols (`ndk { debugSymbolLevel = "FULL" }`) in `:androidApp` release builds.
+  - Configure Play Console internal/closed track testers and bump `version-code` in `gradle/libs.versions.toml` prior to the next tag release.
 - [ ] Implement `ShaderController` with high-precision monotonic frame clock.
 - [ ] Implement `UniformBuffer` with zero-allocation byte caching.
 - [ ] Implement `PlatformRuntimeShader` Android delegate (`RuntimeShader` API 33+).
