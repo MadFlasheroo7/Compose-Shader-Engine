@@ -157,7 +157,7 @@ fun HomeScreen(
             CategoryCard(
                 title = "Content Shaders",
                 subtitle = "Optical Lens Post-Processing",
-                description = "Interactive optical lens effects layered over live Compose UI — beveled glass refraction, underwater caustics, ferrofluid, and CRT distortion.",
+                description = "Interactive optical lens effects layered over live Compose UI.",
                 gradient = Brush.horizontalGradient(
                     colors = SampleTheme.CONTENT.cardGradientColors
                 ),
