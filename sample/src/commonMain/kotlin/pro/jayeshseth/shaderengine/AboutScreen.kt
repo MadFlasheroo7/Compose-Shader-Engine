@@ -34,6 +34,7 @@ import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.BugReport
 import androidx.compose.material.icons.rounded.Code
 import androidx.compose.material.icons.rounded.Language
+import androidx.compose.material.icons.rounded.Person
 import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -79,8 +80,9 @@ import shaderengine.sample.generated.resources.Res
 import shaderengine.sample.generated.resources.compose_multiplatform
 
 private const val GITHUB_URL = "https://github.com/MadFlasheroo7/Compose-Shader-Engine"
-private const val WEBSITE_URL = "https://jayeshseth.pro"
-private const val X_URL = "https://x.com/MadFlasheroo7"
+private const val WEB_DEMO_URL = "https://shaderengine.jayeshseth.pro"
+private const val X_URL = "https://x.com/Madflasheroo7"
+private const val LINKEDIN_URL = "https://www.linkedin.com/in/jayesh-seth/"
 private const val ISSUES_URL = "https://github.com/MadFlasheroo7/Compose-Shader-Engine/issues"
 
 private enum class HeroShaderPreset(val title: String, val shaderCode: String) {
@@ -422,9 +424,9 @@ fun AboutScreen(
                     )
                     AboutLinkRow(
                         icon = Icons.Rounded.Language,
-                        title = "Author Website",
-                        subtitle = "Portfolio, articles & experiments",
-                        onClick = { uriHandler.openUri(WEBSITE_URL) }
+                        title = "Live Web Demo",
+                        subtitle = "Try Compose Shader Engine in your browser",
+                        onClick = { uriHandler.openUri(WEB_DEMO_URL) }
                     )
                     HorizontalDivider(
                         color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f),
@@ -432,9 +434,19 @@ fun AboutScreen(
                     )
                     AboutLinkRow(
                         icon = Icons.Rounded.Share,
-                        title = "X / Social",
+                        title = "X",
                         subtitle = "Follow updates and shader breakdowns",
                         onClick = { uriHandler.openUri(X_URL) }
+                    )
+                    HorizontalDivider(
+                        color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f),
+                        modifier = Modifier.padding(horizontal = 16.dp)
+                    )
+                    AboutLinkRow(
+                        icon = Icons.Rounded.Person,
+                        title = "LinkedIn",
+                        subtitle = "Connect with Jayesh Seth",
+                        onClick = { uriHandler.openUri(LINKEDIN_URL) }
                     )
                     HorizontalDivider(
                         color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f),
