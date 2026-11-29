@@ -47,8 +47,8 @@ jobs:
           PLAY_STATUS="${{ inputs.play_status || 'completed' }}"
           echo "version-name=$VERSION" >> "$GITHUB_OUTPUT"
           echo "tag=app" >> "$GITHUB_OUTPUT"
-          echo "release-name=Compose Shader Engine $VERSION" >> "$GITHUB_OUTPUT"
-          echo "artifact-prefix=compose-shader-engine-$VERSION" >> "$GITHUB_OUTPUT"
+          echo "release-name=App - v$VERSION" >> "$GITHUB_OUTPUT"
+          echo "artifact-prefix=compose-shader-engine-app-v$VERSION" >> "$GITHUB_OUTPUT"
           echo "play-track=$PLAY_TRACK" >> "$GITHUB_OUTPUT"
           echo "play-status=$PLAY_STATUS" >> "$GITHUB_OUTPUT"
 
@@ -63,4 +63,5 @@ jobs:
       play_track: ${{ needs.resolve-version.outputs.play-track }}
       play_status: ${{ needs.resolve-version.outputs.play-status }}
       publish_library: false
+      allow_prerelease: false
     secrets: inherit

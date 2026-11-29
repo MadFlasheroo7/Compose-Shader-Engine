@@ -24,6 +24,9 @@ on:
       publish_library:
         type: boolean
         default: false
+      allow_prerelease:
+        type: boolean
+        default: true
 
 jobs:
   build-android:
@@ -307,7 +310,7 @@ jobs:
           RELEASE_NAME="${{ inputs.release_name }}"
           PRERELEASE_FLAG=""
           PRERELEASE_EDIT_FLAG="--prerelease=false"
-          if [[ "$VERSION" == *-* ]]; then
+          if [[ "${{ inputs.allow_prerelease }}" == "true" && "$VERSION" == *-* ]]; then
             PRERELEASE_FLAG="--prerelease"
             PRERELEASE_EDIT_FLAG="--prerelease"
           fi
